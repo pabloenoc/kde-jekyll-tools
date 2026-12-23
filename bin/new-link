@@ -13,4 +13,4 @@ fi
 old=$(cat "$file") || exit 1
 printf -- '- date: "%s"\n  title: "%s"\n  url: "%s"\n\n%s\n' \
   "$(date '+%F %H:%M')" "${title//\"/\\\"}" "$url" "$old" > "$file"
-notify-send "Link added" "$title"
+notify-send -a "ENOCC.com" "Link added" "$title"
