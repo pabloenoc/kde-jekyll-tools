@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Service
+MimeType=text/markdown;
+Actions=mdPreview;
+X-KDE-Priority=TopLevel
+
+[Desktop Action mdPreview]
+Name=Preview Markdown in Browser
+Icon=text-html
+Exec=/home/enoc/.local/bin/md-pvw %f

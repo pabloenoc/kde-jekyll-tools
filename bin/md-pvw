@@ -1,0 +1,17 @@
+#!/bin/bash
+# Usage: md-pvw file.md
+# Creates file.html next to file.md and opens it in the browser
+if [[ ! -f "$1" || "$1" != *.md ]]; then
+  echo "Usage: md-pvw file.md"
+  exit 1
+fi
+
+file="$(realpath "$1")"
+repo="$(dirname "$(dirname "$(realpath "$0")")")"
+css="$repo/md-preview.css"
+out="${file%.md}.html"
+
+pandoc "$file" -f gfm+yaml_metadata_block -s --embed-resources \
+  --resource-path="$(dirname "$file")" \
+  --metadata pagetitle="$(basename "$file")" \
+  -c "$css" -o "$out" && xdg-open "$out"
