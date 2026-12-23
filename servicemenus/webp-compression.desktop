@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Service
+MimeType=image/png;image/jpeg;
+Actions=webpCompression;
+X-KDE-Priority=TopLevel
+
+[Desktop Action webpCompression]
+Name=Compress as WebP
+Icon=image-x-generic
+Exec=mogrify -format webp -resize "1200x>" -quality 82 -strip %F

@@ -1,0 +1,20 @@
+#!/bin/bash
+site="$HOME/Documents/enocc.com"
+out=""
+
+for file in "$@"; do
+  case "$file" in
+    "$site"/assets/images/*)
+      path="${file#"$site"}"
+      out+="![Title]({{ '$path' | relative_url }})"$'\n'
+      ;;
+  esac
+done
+
+if [ -z "$out" ]; then
+  notify-send -a "ENOCC.com" "Error" "Image is not within blog directory"
+  exit 1
+fi
+
+printf '%s' "$out" | wl-copy -n
+notify-send -a "ENOCC.com" "Done" "Image path was copied to clipboard"

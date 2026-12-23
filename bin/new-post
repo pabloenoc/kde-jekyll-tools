@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+
+# Usage: new-post The title of the post
+
+title="$*"
+
+slug=$(printf '%s' "$title" \
+  | iconv -f UTF-8 -t ASCII//TRANSLIT \
+  | tr '[:upper:]' '[:lower:]' \
+  | tr -d "'" \
+  | tr -cs 'a-z0-9' '-')
+slug=${slug#-}
+slug=${slug%-}
+
+if [ -z "$slug" ]; then
+  notify-send "New post" "Usage: new-post The title"
+  exit 1
+fi
+
+file="$HOME/Documents/enocc.com/_posts/$(date +%F)-$slug.md"
+[ -e "$file" ] || printf -- '---\ntitle: "%s"\ndate: %s\nlayout: post\n---\n\n' \
+  "${title//\"/\\\"}" "$(date '+%F %H:%M')" > "$file"
+kate -n "$file"

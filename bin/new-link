@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Usage: copy a URL, then: new-link The title of the link
+title="$*"
+file="$HOME/Documents/enocc.com/_data/links.yml"
+url=$(dbus-send --session --print-reply=literal --dest=org.kde.klipper \
+  /klipper org.kde.klipper.klipper.getClipboardContents | sed 's/^ *//')
+
+if [ -z "$title" ] || [[ ! "$url" =~ ^https?://[^[:space:]]+$ ]]; then
+  notify-send "Link not added" "Copy a URL first, then run: new-link The title"
+  exit 1
+fi
+
+old=$(cat "$file") || exit 1
+printf -- '- date: "%s"\n  title: "%s"\n  url: "%s"\n\n%s\n' \
+  "$(date '+%F %H:%M')" "${title//\"/\\\"}" "$url" "$old" > "$file"
+notify-send "Link added" "$title"
